@@ -1,15 +1,20 @@
+version: '3.9'
+
 services:
   web:
-    image: node:18-alpine
+    build: .
     container_name: devops_web_container
-    working_dir: /app
-    volumes:
-      - ./frontend:/app
-      - ./server.js:/app/server.js
-      - ./package.json:/app/package.json
-    command: sh -c "npm install && node server.js"
     ports:
-      - "5000:3000"
+      - "5000:5000"        # maps host port 5000 -> container port 5000
+    environment:
+      - MONGO_URI=mongodb://mongo:27017
+    depends_on:
+      - mongo
+    volumes:
+      - ./server.js:/app/server.js
+      - ./frontend:/app/frontend
+      - ./package.json:/app/package.json
+    restart: always
 
   mongo:
     image: mongo:5.0
@@ -17,7 +22,8 @@ services:
     ports:
       - "27017:27017"
     volumes:
-      - mongo_data:/data/db
+      - mongo-data:/data/db
+    restart: always
 
 volumes:
-  mongo_data:
+  mongo-data:
