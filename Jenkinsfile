@@ -2,17 +2,28 @@ pipeline {
     agent any
 
     stages {
-        stage('Clone Repo') {
+        stage('Checkout Repo') {
             steps {
-                git 'https://github.com/AhsanHussain007/dev-rental.git'
+                git url: 'https://github.com/AhsanHussain007/dev-rental.git', branch: 'master'
             }
         }
 
-        stage('Build & Run Container') {
+        stage('Build & Run Containers') {
             steps {
-                sh 'docker compose down'
-                sh 'docker compose up -d --build'
+                sh '''
+                docker compose down
+                docker compose up -d --build
+                '''
             }
+        }
+    }
+
+    post {
+        success {
+            echo 'Build & deployment successful!'
+        }
+        failure {
+            echo 'Pipeline failed!'
         }
     }
 }
