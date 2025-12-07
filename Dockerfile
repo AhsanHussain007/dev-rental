@@ -1,23 +1,12 @@
-# Use official Node.js image
-FROM node:16-alpine
+FROM node:18-alpine
 
-# Create app directory
-WORKDIR /usr/src/app
+WORKDIR /app
 
-# Install app dependencies
-COPY package*.json ./
+COPY package.json ./
 RUN npm install
 
-# Bundle app source
-COPY . .
+COPY server.js ./
+COPY frontend ./frontend
 
-# Environment variables
-ENV NODE_ENV=production
-ENV PORT=5000
-ENV MONGO_URI=mongodb://mongo:27017/rental
-
-# Expose port
 EXPOSE 5000
-
-# Command to run the application
 CMD ["node", "server.js"]
