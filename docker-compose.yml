@@ -1,27 +1,23 @@
-version: '3.8'
-
 services:
   web:
-    build: .
-    image: muhammadabdullah2/dvd-rental-system
-    ports:
-      - "5000:5000"
+    image: node:18-alpine
+    container_name: devops_web_container
+    working_dir: /app
     volumes:
-      - ./frontend:/usr/src/app/frontend
-    depends_on:
-      - mongo
-    environment:
-      - MONGO_URI=mongodb://mongo:27017/rental
-    restart: unless-stopped
-  
+      - ./frontend:/app
+      - ./server.js:/app/server.js
+      - ./package.json:/app/package.json
+    command: sh -c "npm install && node server.js"
+    ports:
+      - "5000:3000"
+
   mongo:
     image: mongo:5.0
+    container_name: devops_mongo_container
     ports:
       - "27017:27017"
     volumes:
-      - mongodb_data:/data/db
-    
-    restart: unless-stopped
+      - mongo_data:/data/db
 
 volumes:
-  mongodb_data:
+  mongo_data:
