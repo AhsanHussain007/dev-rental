@@ -15,15 +15,15 @@ pipeline {
 
     stage('Build Images') {
       steps {
-        // Build images defined by the repository Dockerfile/docker-compose
-        sh 'docker-compose build --pull --parallel'
+        // Build images defined by the repository using the Docker CLI compose plugin
+        sh 'docker compose build --pull --parallel'
       }
     }
 
     stage('Deploy') {
       steps {
         // Start services (web + mongo)
-        sh 'docker-compose up -d'
+        sh 'docker compose up -d'
       }
     }
 
@@ -81,8 +81,8 @@ pipeline {
 
   post {
     always {
-      // Tear down everything started by docker-compose
-      sh 'docker-compose down -v'
+      // Tear down everything started by docker compose
+      sh 'docker compose down -v'
     }
   }
 }
