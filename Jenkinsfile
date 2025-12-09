@@ -30,7 +30,7 @@ pipeline {
     stage('Wait for services') {
       steps {
         // Wait until the backend is reachable (simple polling)
-        sh """
+        sh '''
         timeout=60
         # wait for backend
         until curl -sSf http://localhost:5000/ > /dev/null 2>&1 || [ $timeout -le 0 ]
@@ -54,7 +54,7 @@ pipeline {
           echo 'Timeout waiting for Selenium at http://localhost:4444'
           exit 1
         fi
-        """
+        '''
       }
     }
     stage('Install Test Dependencies') {
